@@ -1,0 +1,11 @@
+{
+  "name": "Ubicación consciente",
+  "short_name": "Geo PWA",
+  "description": "Comparte tu ubicación con consentimiento o selecciona tu zona manualmente.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f2",
+  "theme_color": "#123b35",
+  "lang": "es"
+}

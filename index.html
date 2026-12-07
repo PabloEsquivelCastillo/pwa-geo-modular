@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="Comparte tu ubicación de forma consciente o selecciona tu zona manualmente.">
+  <title>Ubicación consciente | Geo PWA</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <span class="eyebrow">PWA · Geolocalización</span>
+      <h1>Tu ubicación, a tu manera</h1>
+      <p class="intro">Adjunta una ubicación para identificar tu zona. Tú decides si la compartes; también puedes continuar con una selección manual.</p>
+    </header>
+
+    <section class="card location-card" aria-labelledby="location-title">
+      <div class="card-icon" aria-hidden="true">⌖</div>
+      <h2 id="location-title">Compartir ubicación</h2>
+      <p>La precisión depende del dispositivo y de la señal disponible. En una laptop puede ser aproximada o no estar disponible.</p>
+      <button class="button primary" id="request-location" type="button">Adjuntar mi ubicación</button>
+
+      <section id="pre-permission" class="pre-permission" tabindex="-1" aria-labelledby="permission-title" hidden>
+        <h3 id="permission-title">¿Por qué solicitamos este permiso?</h3>
+        <p>Usaremos tu ubicación únicamente para adjuntarla a este reporte y ayudarte a identificar la zona. El navegador te pedirá autorización ahora; puedes elegir una zona manualmente en cualquier momento.</p>
+        <div class="button-row">
+          <button class="button primary" id="confirm-location" type="button">Permitir y obtener ubicación</button>
+          <button class="button secondary" id="cancel-location" type="button">Elegir zona manual</button>
+        </div>
+      </section>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      <section id="location-result" class="result" aria-live="polite" hidden></section>
+    </section>
+
+    <section id="manual-panel" class="card manual-card" aria-labelledby="manual-title" hidden>
+      <span class="eyebrow">Alternativa disponible</span>
+      <h2 id="manual-title">Selecciona tu zona</h2>
+      <p>Continúa sin compartir coordenadas. Si el permiso fue denegado, puedes reactivarlo desde la configuración del sitio en tu navegador.</p>
+      <form id="zone-form">
+        <label for="zone">Zona o ciudad</label>
+        <select id="zone" name="zone" required>
+          <option value="">Selecciona una zona</option>
+          <option value="centro">Centro</option>
+          <option value="norte">Norte</option>
+          <option value="sur">Sur</option>
+          <option value="oriente">Oriente</option>
+          <option value="poniente">Poniente</option>
+          <option value="otra">Otra / indicar al enviar</option>
+        </select>
+        <button class="button secondary" type="submit">Continuar con esta zona</button>
+      </form>
+    </section>
+
+    <footer>La ubicación solo se solicita después de una acción tuya. Puedes cambiar la decisión desde los permisos del navegador.</footer>
+  </main>
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
